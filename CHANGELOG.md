@@ -5,6 +5,12 @@ _each of the changes were made._
 
 ## `Data Ingestion Guide`
 
+### [12/04/2026]
+
+* Adds `Deletion Requests: Customers and Orders` documentation (`deletions/` folder, `customers-deletions_*.jsonl` and `orders-deletions_*.jsonl`).
+* Adds `Bucket Folders and File Processing` to `Data Exchange via Amazon S3`, and the `deletions/` upload paths to the example IAM role.
+* Adds deletion request skip rules to `Validation Rules`. Readme updates to link the new page.
+
 ### [06/22/2026]
 
 * Adds `Data Ingestion FAQ` section to address common customer issues.

@@ -12,6 +12,7 @@
 * Data types:
   * Customers
   * Orders(with nested line items)
+  * Deletion requests for customers and orders
 
 ## Documentation
 
@@ -19,6 +20,7 @@
 * [Data Exchange via Amazon S3](data-exchange-via-amazon-s3.md)
 * [File Reference: Customers](file-reference-customers.md)
 * [File Reference: Orders](file-reference-orders.md)
+* [Deletion Requests: Customers and Orders](file-reference-deletions.md)
 * [Validation Rules](validation-rules.md)
 
 ## Sync Frequency & Windows
@@ -27,6 +29,9 @@
 * Each file should contain all new and updated records since the previous run.
 * Overlapping windows (re-sending some records) is OK and recommended.
 * Inserts and updates are treated as upserts based on your id.
+* To delete a customer or an order, upload a deletion request to the `deletions/` folder. Deletions are never sent in
+  `customers/` or `orders/` files. A deleted record is not restored by a later upload. See
+  [Deletion Requests: Customers and Orders](file-reference-deletions.md).
 
 ## Validation Rules
 

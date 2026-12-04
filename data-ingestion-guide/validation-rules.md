@@ -35,6 +35,16 @@ A record is also skipped if its mailing address (the customer record, or the ord
   like `92618` or `92618-1234` (or is `00000`), `line1` is only dashes, or `line1` or `line2` is over 64 characters.
 * UK addresses: `postal_code` isn't a valid UK postcode like `SW1A 1AA`.
 
+## Deletion Requests That Are Skipped
+
+A line in a file under `deletions/` is skipped if:
+
+* `id` is missing, null or empty.
+* `deleted_at` is missing or is not an ISO 8601 date-time with a timezone, e.g. `2026-12-04T10:15:00Z`. A date without a
+  time, or a time without a timezone, is skipped.
+
+See [Deletion Requests: Customers and Orders](file-reference-deletions.md).
+
 ## Other Checks
 
 * Numeric fields (**total_price**, **price**) have at most **2 decimal places**.

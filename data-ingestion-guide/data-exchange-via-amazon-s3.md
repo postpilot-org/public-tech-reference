@@ -124,7 +124,9 @@ _identify the appropriate JSON file locations._
           "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/orders/orders*.jsonl",
           "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/orders/orders*.json",
           "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/customers/customers*.jsonl",
-          "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/customers/customers*.json"
+          "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/customers/customers*.json",
+          "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/deletions/customers-deletions*.jsonl",
+          "arn:aws:s3:::postpilot-data-feed-{PP_CUST_ID}/deletions/orders-deletions*.jsonl"
       ]
     },
     {
@@ -142,11 +144,31 @@ _identify the appropriate JSON file locations._
 }
 ```
 
+## Bucket Folders and File Processing
+
+Your bucket has three folders. Each file type goes in its own folder:
+
+| Folder | Contents | File name |
+|---|---|---|
+| `customers/` | Customer records | `customers_YYYYMMDD.jsonl` |
+| `orders/` | Order records | `orders_YYYYMMDD.jsonl` |
+| `deletions/` | Customer and order deletion requests | `customers-deletions_YYYYMMDD_HHMMSS.jsonl`, `orders-deletions_YYYYMMDD_HHMMSS.jsonl` |
+
+* Upload files to your bucket. You don't need to call PostPilot for each upload.
+* Once access is verified, PostPilot's transfer job copies new files from your bucket into PostPilot's processing
+  pipeline, keeping the folder and file name. Files are processed as they arrive, so each file should be complete
+  when you upload it.
+* Name each deletion file with the UTC date and time of the upload, e.g. `customers-deletions_20261204_101500.jsonl`. A
+  file name that was already used replaces the earlier file, so its deletions may never be applied.
+* Records skipped by validation, and files that are not processed, are listed in
+  [Validation Rules](validation-rules.md).
+
 ## Example Scripts
 
 Example scripts written in Python and Ruby provide a complete example of the AWS SDK operations required to upload
-`customers/customers_YYYYMMDD.jsonl` and `orders/orders_YYYYMMDD.jsonl` files to the customer's S3 Bucket. These scripts
-can be easily modified with customer-specific parameters for initial testing purposes.
+`customers/customers_YYYYMMDD.jsonl` and `orders/orders_YYYYMMDD.jsonl` files, and deletion request files, to the
+customer's S3 Bucket. These scripts can be easily modified with customer-specific parameters for initial testing
+purposes. For deletion requests, see [Deletion Requests: Customers and Orders](file-reference-deletions.md).
 
 ### Python Scripts
 
