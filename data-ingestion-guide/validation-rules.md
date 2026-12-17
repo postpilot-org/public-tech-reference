@@ -4,7 +4,7 @@ We validate incoming data and may skip invalid records.
 
 ## File Names
 
-Give every upload a name nobody has used before. Start with the date, then add the time of the upload in UTC:
+Give every upload a _unique name_. Start with the date, then add the time of file creation in UTC (24-hour format):
 
 * `customers/customers_YYYYMMDD_HHMMSS.jsonl`, e.g. `customers_20261123_140512.jsonl`
 * `orders/orders_YYYYMMDD_HHMMSS.jsonl`, e.g. `orders_20261123_140512.jsonl`
