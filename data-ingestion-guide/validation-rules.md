@@ -2,15 +2,36 @@
 
 We validate incoming data and may skip invalid records.
 
+## File Names
+
+Give every upload a _unique name_. Start with the date, then add the time of file creation in UTC (24-hour format):
+
+* `customers/customers_YYYYMMDD_HHMMSS.jsonl`, e.g. `customers_20261123_140512.jsonl`
+* `orders/orders_YYYYMMDD_HHMMSS.jsonl`, e.g. `orders_20261123_140512.jsonl`
+
+A sequence number in place of the time works too, as long as it never repeats for the same date, e.g.
+`orders_20261123_01.jsonl`, `orders_20261123_02.jsonl`.
+
+If a second file arrives on the same UTC day with the same name as an earlier one, it replaces the earlier file and
+the earlier file's records may never load. No error is returned. A date-only name like `orders_20261123.jsonl`
+works for a once-a-day sync, but any extra upload that day (a history backfill, a re-send, a manual test) needs its
+own name.
+
+### Files Over 1 GB
+
+Split a file over 1 GB into parts under 1 GB each, and add a two-digit part number to the end of each name, e.g.
+`orders_20261123_140512_part00.jsonl`, `orders_20261123_140512_part01.jsonl`. Each part is processed on its own, so
+the parts don't need to arrive together. Keep every record whole: split between lines, never inside one.
+
 ## Files That Won't Be Processed
 
 A file is not processed if:
 
 * The file name does not end in `.jsonl`. The upload succeeds and no error is returned, but the file is never picked
-  up, so name every file `customers_YYYYMMDD.jsonl` or `orders_YYYYMMDD.jsonl`.
+  up. Name files as described in [File Names](#file-names).
 * More than **100** lines are not valid JSON, e.g. unescaped `"` or `\`, or a raw line break inside a value. Build
   each line with a JSON serializer (`json.dumps`, `JSON.stringify`, etc.), not string concatenation.
-* File size exceeds **1 GB**.
+* File size exceeds **1 GB**. Split it into parts as described in [Files Over 1 GB](#files-over-1-gb).
 
 ## Records That Are Skipped
 
